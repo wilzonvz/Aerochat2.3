@@ -1,0 +1,41 @@
+[
+  {
+    "Id": "u1",
+    "Username": "demo1",
+    "DisplayName": "Alejandro",
+    "Password": "demo123",
+    "AvatarColor": "#6C63FF",
+    "AvatarPath": null,
+    "BannerPath": null,
+    "Status": "Disponible",
+    "YoutubeSongUrl": null,
+    "FriendIds": [ "u2" ],
+    "FriendRequests": [ "u3" ]
+  },
+  {
+    "Id": "u2",
+    "Username": "demo2",
+    "DisplayName": "María",
+    "Password": "demo123",
+    "AvatarColor": "#00C2A8",
+    "AvatarPath": null,
+    "BannerPath": null,
+    "Status": "En clase",
+    "YoutubeSongUrl": null,
+    "FriendIds": [ "u1", "u3" ],
+    "FriendRequests": []
+  },
+  {
+    "Id": "u3",
+    "Username": "demo3",
+    "DisplayName": "Carlos",
+    "Password": "demo123",
+    "AvatarColor": "#FF6584",
+    "AvatarPath": null,
+    "BannerPath": null,
+    "Status": null,
+    "YoutubeSongUrl": null,
+    "FriendIds": [ "u2" ],
+    "FriendRequests": []
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "Id": "m1",
+    "SenderId": "u1",
+    "SenderName": "Alejandro",
+    "SenderColor": "#6C63FF",
+    "SenderAvatarPath": null,
+    "ReceiverId": "u2",
+    "GroupId": null,
+    "Content": "¡Hola María!",
+    "Type": "Text",
+    "FileName": null,
+    "FilePath": null,
+    "FileSize": null,
+    "CreatedAt": "2026-08-04T15:00:00Z",
+    "EditedAt": null,
+    "IsDeleted": false
+  },
+  {
+    "Id": "m2",
+    "SenderId": "u2",
+    "SenderName": "María",
+    "SenderColor": "#00C2A8",
+    "SenderAvatarPath": null,
+    "ReceiverId": "u1",
+    "GroupId": null,
+    "Content": "¡Hola! ¿Cómo vas con el proyecto?",
+    "Type": "Text",
+    "FileName": null,
+    "FilePath": null,
+    "FileSize": null,
+    "CreatedAt": "2026-08-04T15:01:00Z",
+    "EditedAt": null,
+    "IsDeleted": false
+  },
+  {
+    "Id": "m3",
+    "SenderId": "u1",
+    "SenderName": "Alejandro",
+    "SenderColor": "#6C63FF",
+    "SenderAvatarPath": null,
+    "ReceiverId": "",
+    "GroupId": "g1",
+    "Content": "Bienvenidos al grupo de Sistemas Operativos",
+    "Type": "Text",
+    "FileName": null,
+    "FilePath": null,
+    "FileSize": null,
+    "CreatedAt": "2026-08-05T10:00:00Z",
+    "EditedAt": null,
+    "IsDeleted": false
+  }
+]

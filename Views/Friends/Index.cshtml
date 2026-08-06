@@ -1,0 +1,162 @@
+@model FriendsViewModel
+@{
+  ViewData["Title"] = "Amigos";
+  ViewBag.SidebarUser = Model.CurrentUser;
+  ViewBag.SidebarUsers = ViewBag.SidebarUsers as List<AeroChat.Models.User> ?? new List<AeroChat.Models.User>();
+  ViewBag.SidebarActiveId = "__friends__";
+  string Initial(string? name) => string.IsNullOrEmpty(name) ? "#" : name[0].ToString();
+}
+
+<div class="app-shell">
+  @await Html.PartialAsync("_Sidebar")
+
+  <div class="friends-main">
+    <div class="profile-header-bar">
+      <button class="hamburger" onclick="openSidebar()" aria-label="Menú">☰</button>
+      <span style="font-size:.9rem;color:var(--text-2)">Amigos</span>
+    </div>
+
+    <div class="friends-container">
+      <div class="groups-section-title">Solicitudes pendientes @(Model.IncomingRequests.Any() ? $"({Model.IncomingRequests.Count})" : "")</div>
+      @if (!Model.IncomingRequests.Any())
+      {
+        <div class="sidebar-empty">No tenés solicitudes pendientes.</div>
+      }
+      @foreach (var u in Model.IncomingRequests)
+      {
+        <div class="friend-row">
+          @if (!string.IsNullOrEmpty(u.AvatarPath))
+          {
+            <img src="@u.AvatarPath" class="avatar avatar-md" alt=""/>
+          }
+          else
+          {
+            <span class="avatar avatar-md" style="background:@u.AvatarColor">@Initial(u.DisplayName)</span>
+          }
+          <div class="friend-row-info">
+            <div class="friend-row-name">@u.DisplayName</div>
+            <div class="friend-row-sub">@@@u.Username</div>
+          </div>
+          <div class="friend-row-actions">
+            <form method="post" action="/Friends/Accept">
+              <input type="hidden" name="id" value="@u.Id"/>
+              <button type="submit" class="pill-btn pill-btn-success">✓ Aceptar</button>
+            </form>
+            <form method="post" action="/Friends/Reject">
+              <input type="hidden" name="id" value="@u.Id"/>
+              <button type="submit" class="pill-btn pill-btn-danger">✕ Rechazar</button>
+            </form>
+          </div>
+        </div>
+      }
+
+      <div class="groups-section-title">Tus amigos @(Model.Friends.Any() ? $"({Model.Friends.Count})" : "")</div>
+      @if (!Model.Friends.Any())
+      {
+        <div class="sidebar-empty">Todavía no tenés amigos. Enviá solicitudes abajo 👇</div>
+      }
+      @foreach (var u in Model.Friends)
+      {
+        <div class="friend-row">
+          @if (!string.IsNullOrEmpty(u.AvatarPath))
+          {
+            <img src="@u.AvatarPath" class="avatar avatar-md" alt=""/>
+          }
+          else
+          {
+            <span class="avatar avatar-md" style="background:@u.AvatarColor">@Initial(u.DisplayName)</span>
+          }
+          <div class="friend-row-info">
+            <div class="friend-row-name">@u.DisplayName</div>
+            <div class="friend-row-sub">@(!string.IsNullOrEmpty(u.Status) ? u.Status : $"@{u.Username}")</div>
+          </div>
+          <div class="friend-row-actions">
+            <a href="/Chat/Conversation/@u.Id" class="pill-btn pill-btn-primary">💬 Mensaje</a>
+            <form method="post" action="/Friends/Remove" onsubmit="return confirm('¿Dejar de ser amigo de @u.DisplayName?');">
+              <input type="hidden" name="id" value="@u.Id"/>
+              <button type="submit" class="pill-btn pill-btn-danger">Eliminar</button>
+            </form>
+          </div>
+        </div>
+      }
+
+      <div class="groups-section-title">Solicitudes enviadas @(Model.OutgoingRequests.Any() ? $"({Model.OutgoingRequests.Count})" : "")</div>
+      @if (!Model.OutgoingRequests.Any())
+      {
+        <div class="sidebar-empty">No enviaste solicitudes.</div>
+      }
+      @foreach (var u in Model.OutgoingRequests)
+      {
+        <div class="friend-row">
+          @if (!string.IsNullOrEmpty(u.AvatarPath))
+          {
+            <img src="@u.AvatarPath" class="avatar avatar-md" alt=""/>
+          }
+          else
+          {
+            <span class="avatar avatar-md" style="background:@u.AvatarColor">@Initial(u.DisplayName)</span>
+          }
+          <div class="friend-row-info">
+            <div class="friend-row-name">@u.DisplayName</div>
+            <div class="friend-row-sub">Pendiente</div>
+          </div>
+          <div class="friend-row-actions">
+            <form method="post" action="/Friends/Cancel">
+              <input type="hidden" name="id" value="@u.Id"/>
+              <button type="submit" class="pill-btn">Cancelar</button>
+            </form>
+          </div>
+        </div>
+      }
+
+      <div class="groups-section-title">Agregar amigos</div>
+      @if (!Model.AllUsers.Any())
+      {
+        <div class="sidebar-empty">No hay más usuarios para agregar.</div>
+      }
+      @foreach (var u in Model.AllUsers)
+      {
+        <div class="friend-row">
+          @if (!string.IsNullOrEmpty(u.AvatarPath))
+          {
+            <img src="@u.AvatarPath" class="avatar avatar-md" alt=""/>
+          }
+          else
+          {
+            <span class="avatar avatar-md" style="background:@u.AvatarColor">@Initial(u.DisplayName)</span>
+          }
+          <div class="friend-row-info">
+            <div class="friend-row-name">@u.DisplayName</div>
+            <div class="friend-row-sub">@@@u.Username@(!string.IsNullOrEmpty(u.Status) ? " · " + u.Status : "")</div>
+          </div>
+          <div class="friend-row-actions">
+            <form method="post" action="/Friends/Send">
+              <input type="hidden" name="id" value="@u.Id"/>
+              <button type="submit" class="pill-btn pill-btn-primary">＋ Agregar</button>
+            </form>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+<script>
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').classList.add('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('open');
+  }
+  (function() {
+    var t = localStorage.getItem('ac-theme') || 'dark';
+    if (t === 'light') {
+      document.querySelector('.theme-pill-dark')?.classList.remove('active');
+      document.querySelector('.theme-pill-light')?.classList.add('active');
+    }
+  })();
+</script>
+}

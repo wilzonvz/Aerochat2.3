@@ -1,0 +1,12 @@
+[
+  {
+    "Id": "g1",
+    "Name": "Sistemas Operativos",
+    "Description": "Grupo para el proyecto de mensajería",
+    "OwnerId": "u1",
+    "MemberIds": [ "u1", "u2" ],
+    "AvatarColor": "#0A84FF",
+    "AvatarPath": null,
+    "CreatedAt": "2026-08-05T00:00:00Z"
+  }
+]

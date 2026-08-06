@@ -1,0 +1,22 @@
+# Build results
+bin/
+obj/
+publish/
+out/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+
+# AeroChat runtime data
+Data/*.db
+Data/*.db-wal
+Data/*.db-shm
+Data/*.db-journal
+wwwroot/uploads/*

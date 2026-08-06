@@ -1,0 +1,92 @@
+@model CreateGroupViewModel
+@{
+  ViewData["Title"] = "Crear grupo";
+  ViewBag.SidebarUser = (AeroChat.Models.User)ViewBag.CurrentUser ?? throw new InvalidOperationException();
+  ViewBag.SidebarUsers = ViewBag.AllUsers as List<AeroChat.Models.User> ?? new List<AeroChat.Models.User>();
+  ViewBag.SidebarActiveId = "__groups__";
+  string Initial(string? name) => string.IsNullOrEmpty(name) ? "#" : name[0].ToString();
+}
+
+<div class="app-shell">
+  @await Html.PartialAsync("_Sidebar")
+
+  <div class="profile-edit-main">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <button class="hamburger" onclick="openSidebar()" aria-label="Menú">☰</button>
+      <a href="/Groups/Index" class="btn btn-ghost" style="padding:7px 12px;font-size:.84rem">← Volver</a>
+      <span style="font-weight:700;font-size:1rem">Crear grupo</span>
+    </div>
+
+    <div class="profile-edit-card">
+      @if (!string.IsNullOrEmpty(Model.Error))
+      {
+        <div class="alert-error">@Model.Error</div>
+      }
+
+      <form method="post" action="/Groups/Create">
+        <div class="field">
+          <label for="name">Nombre del grupo</label>
+          <input type="text" id="name" name="name" value="@Model.Name" maxlength="40" placeholder="Ej: Equipo de Sistemas" required/>
+        </div>
+        <div class="field">
+          <label for="description">Descripción</label>
+          <input type="text" id="description" name="description" value="@Model.Description" maxlength="140" placeholder="¿De qué trata el grupo?"/>
+        </div>
+
+        <div class="field">
+          <label>Agregar miembros</label>
+          @if (!Model.AllUsers.Any())
+          {
+            <div class="sidebar-empty">No hay otros usuarios todavía.</div>
+          }
+          <div style="max-height:260px;overflow-y:auto;border:1px solid var(--border-soft);border-radius:var(--radius-sm);padding:6px">
+            @foreach (var u in Model.AllUsers)
+            {
+              var isChecked = Model.SelectedMemberIds.Contains(u.Id);
+              <label class="member-check">
+                <input type="checkbox" name="SelectedMemberIds" value="@u.Id" @(isChecked ? "checked" : "")/>
+                @if (!string.IsNullOrEmpty(u.AvatarPath))
+                {
+                  <img src="@u.AvatarPath" class="avatar avatar-sm" alt=""/>
+                }
+                else
+                {
+                  <span class="avatar avatar-sm" style="background:@u.AvatarColor">@Initial(u.DisplayName)</span>
+                }
+                <div class="member-row-info">
+                  <div class="member-row-name">@u.DisplayName</div>
+                  <div class="member-row-sub">@@@u.Username</div>
+                </div>
+              </label>
+            }
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="/Groups/Index" class="btn btn-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-primary">Crear grupo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+<script>
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').classList.add('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('open');
+  }
+  (function() {
+    var t = localStorage.getItem('ac-theme') || 'dark';
+    if (t === 'light') {
+      document.querySelector('.theme-pill-dark')?.classList.remove('active');
+      document.querySelector('.theme-pill-light')?.classList.add('active');
+    }
+  })();
+</script>
+}

@@ -1,0 +1,109 @@
+@model GroupsViewModel
+@{
+  ViewData["Title"] = "Grupos";
+  ViewBag.SidebarUser = Model.CurrentUser;
+  ViewBag.SidebarUsers = Model.AllUsers;
+  ViewBag.SidebarActiveId = "__groups__";
+  string Initial(string? name) => string.IsNullOrEmpty(name) ? "#" : name[0].ToString();
+}
+
+<div class="app-shell">
+  @await Html.PartialAsync("_Sidebar")
+
+  <div class="groups-main">
+    <div class="profile-header-bar">
+      <button class="hamburger" onclick="openSidebar()" aria-label="Menú">☰</button>
+      <span style="font-size:.9rem;color:var(--text-2)">Grupos</span>
+      <a href="/Groups/Create" class="btn btn-primary" style="margin-left:auto">＋ Crear grupo</a>
+    </div>
+
+    <div class="groups-container">
+      <div class="groups-section-title">Mis grupos</div>
+      @if (!Model.MyGroups.Any())
+      {
+        <div class="sidebar-empty" style="padding:16px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius)">
+          Aún no estás en ningún grupo. <a href="/Groups/Create">Creá uno</a> o uníte a los que están abajo.
+        </div>
+      }
+      <div class="groups-grid">
+        @foreach (var g in Model.MyGroups)
+        {
+          <div class="group-card">
+            <div class="group-card-avatar">
+              @if (!string.IsNullOrEmpty(g.AvatarPath))
+              {
+                <img src="@g.AvatarPath" class="avatar avatar-lg group-avatar-img" alt=""/>
+              }
+              else
+              {
+                <span class="avatar avatar-lg group-avatar" style="background:@g.AvatarColor">@Initial(g.Name)</span>
+              }
+            </div>
+            <div class="group-card-name">@g.Name</div>
+            <div class="group-card-desc">@(!string.IsNullOrEmpty(g.Description) ? g.Description : "Sin descripción")</div>
+            <div class="group-card-meta">👥 @g.MemberIds.Count miembros</div>
+            <div class="group-card-actions">
+              <a href="/Chat/GroupConversation/@g.Id" class="btn btn-primary btn-sm">💬 Abrir chat</a>
+              <a href="/Groups/Detail/@g.Id" class="btn btn-secondary btn-sm">Ajustes</a>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="groups-section-title">Otros grupos</div>
+      @if (!Model.OtherGroups.Any())
+      {
+        <div class="sidebar-empty" style="padding:16px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius)">
+          No hay otros grupos por ahora.
+        </div>
+      }
+      <div class="groups-grid">
+        @foreach (var g in Model.OtherGroups)
+        {
+          <div class="group-card">
+            <div class="group-card-avatar">
+              @if (!string.IsNullOrEmpty(g.AvatarPath))
+              {
+                <img src="@g.AvatarPath" class="avatar avatar-lg group-avatar-img" alt=""/>
+              }
+              else
+              {
+                <span class="avatar avatar-lg group-avatar" style="background:@g.AvatarColor">@Initial(g.Name)</span>
+              }
+            </div>
+            <div class="group-card-name">@g.Name</div>
+            <div class="group-card-desc">@(!string.IsNullOrEmpty(g.Description) ? g.Description : "Sin descripción")</div>
+            <div class="group-card-meta">👥 @g.MemberIds.Count miembros</div>
+            <div class="group-card-actions">
+              <form method="post" action="/Groups/Join">
+                <input type="hidden" name="id" value="@g.Id"/>
+                <button type="submit" class="btn btn-secondary btn-sm">＋ Unirme</button>
+              </form>
+              <a href="/Groups/Detail/@g.Id" class="btn btn-ghost btn-sm">Ver</a>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+<script>
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('sidebarOverlay').classList.add('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sidebarOverlay').classList.remove('open');
+  }
+  (function() {
+    var t = localStorage.getItem('ac-theme') || 'dark';
+    if (t === 'light') {
+      document.querySelector('.theme-pill-dark')?.classList.remove('active');
+      document.querySelector('.theme-pill-light')?.classList.add('active');
+    }
+  })();
+</script>
+}
