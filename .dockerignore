@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/publish/
+.git/
+.vs/
+.vscode/
+*.db
+*.db-wal
+*.db-shm
+wwwroot/uploads/
